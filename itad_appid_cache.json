@@ -20260,5 +20260,29 @@
     "itad_id": "019c4141-61e4-705e-840a-59f45854d7c0",
     "title": "Sakura Arms ~Radiant Duels~",
     "slug": "sakura-arms-radiant-duels"
+  },
+  "4653750": {
+    "found": true,
+    "itad_id": "01a03954-4343-73e1-8a2a-4cdcc476f620",
+    "title": "The Few: WWII",
+    "slug": "the-few-wwii"
+  },
+  "4264000": {
+    "found": true,
+    "itad_id": "019bdcae-8657-7291-a25f-312d0193d332",
+    "title": "Orion Blue",
+    "slug": "orion-blue"
+  },
+  "3509380": {
+    "found": true,
+    "itad_id": "01961a53-39f2-718d-a2c0-ef35e2193152",
+    "title": "GrimKeep",
+    "slug": "grimkeep"
+  },
+  "4004820": {
+    "found": true,
+    "itad_id": "019cf488-a87f-72da-8da4-eb144a2dff6d",
+    "title": "FreeStyle Football 2",
+    "slug": "freestyle-football-2"
   }
 }
