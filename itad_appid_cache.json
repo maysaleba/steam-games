@@ -20284,5 +20284,65 @@
     "itad_id": "019cf488-a87f-72da-8da4-eb144a2dff6d",
     "title": "FreeStyle Football 2",
     "slug": "freestyle-football-2"
+  },
+  "3161310": {
+    "found": true,
+    "itad_id": "01917401-42a5-70e3-80ec-14031d81a6a8",
+    "title": "Hela",
+    "slug": "hela"
+  },
+  "5279840": {
+    "found": true,
+    "itad_id": "01a1c45d-7c1f-73c0-b327-bfed693e71dc",
+    "title": "SCRAPSCRAP",
+    "slug": "scrapscrap"
+  },
+  "3891160": {
+    "found": true,
+    "itad_id": "019dc422-f3d1-7037-85af-9ad1b3056b0b",
+    "title": "CRYMELIGHT",
+    "slug": "crymelight"
+  },
+  "2849750": {
+    "found": true,
+    "itad_id": "018dcc8e-be5d-73ba-9225-62096215a59e",
+    "title": "KILLDOZER SIMULATOR",
+    "slug": "killdozer-simulator"
+  },
+  "3601810": {
+    "found": true,
+    "itad_id": "019a2f42-947d-7064-b237-fa38ada8d1e5",
+    "title": "Clear the Snow",
+    "slug": "clear-the-snow"
+  },
+  "5460910": {
+    "found": true,
+    "itad_id": "01a15acb-43f1-73b0-a8f8-ac163e712c72",
+    "title": "Mayday Airways",
+    "slug": "mayday-airways"
+  },
+  "3935020": {
+    "found": true,
+    "itad_id": "019276af-e0d7-717b-93ce-3f65acabda7e",
+    "title": "Backyard Baseball",
+    "slug": "backyard-baseball"
+  },
+  "3989790": {
+    "found": true,
+    "itad_id": "0192f3d4-1020-705f-8c47-7878b16e871a",
+    "title": "Cranked",
+    "slug": "cranked"
+  },
+  "5061290": {
+    "found": true,
+    "itad_id": "019ff6eb-08ec-702b-bc0b-eaa1ee1e3e7e",
+    "title": "Roll for Order: Sort Every Set!",
+    "slug": "roll-for-order-sort-every-set"
+  },
+  "2594620": {
+    "found": true,
+    "itad_id": "0193b5d0-f386-7115-a112-6f50953a04ac",
+    "title": "Figure Drawing Garden",
+    "slug": "figure-drawing-garden"
   }
 }
