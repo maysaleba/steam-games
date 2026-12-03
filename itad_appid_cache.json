@@ -20410,5 +20410,47 @@
     "itad_id": "01a18a37-1386-71d4-823c-fdc43413a2d6",
     "title": "Colonials",
     "slug": "colonials"
+  },
+  "1752080": {
+    "found": true,
+    "itad_id": "01912c0f-5752-7164-849f-bd43960051b4",
+    "title": "HUNGER",
+    "slug": "hunger--2"
+  },
+  "2870790": {
+    "found": true,
+    "itad_id": "01a03e6c-c69e-7277-84b0-7d6ae9be4655",
+    "title": "Dumpster Gang",
+    "slug": "dumpster-gang"
+  },
+  "5152560": {
+    "found": true,
+    "itad_id": "01a04212-b9d7-73f2-b5b4-13f750512479",
+    "title": "Quadrillion Carrots",
+    "slug": "quadrillion-carrots"
+  },
+  "4461460": {
+    "found": true,
+    "itad_id": "019d6dc5-158e-73a2-899c-b42e3cd5d4b3",
+    "title": "Fantasy Blacksmith Simulator",
+    "slug": "fantasy-blacksmith-simulator"
+  },
+  "3219030": {
+    "found": true,
+    "itad_id": "019e6eab-d3fd-72a2-97f3-8fde9de74aad",
+    "title": "Planet Zoo 2",
+    "slug": "planet-zoo-2"
+  },
+  "2738170": {
+    "found": true,
+    "itad_id": "01953e1d-9bed-73cc-8309-4fe543ccd71c",
+    "title": "Edge of Memories",
+    "slug": "edge-of-memories"
+  },
+  "4542740": {
+    "found": true,
+    "itad_id": "019dce46-849d-73e2-b1df-adf32f98b7cd",
+    "title": "Dinghai: The Ocean Pillar",
+    "slug": "dinghai-the-ocean-pillar"
   }
 }
