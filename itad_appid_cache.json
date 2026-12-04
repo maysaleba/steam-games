@@ -20452,5 +20452,41 @@
     "itad_id": "019dce46-849d-73e2-b1df-adf32f98b7cd",
     "title": "Dinghai: The Ocean Pillar",
     "slug": "dinghai-the-ocean-pillar"
+  },
+  "5275590": {
+    "found": true,
+    "itad_id": "01a0c2b6-4e8e-7104-89e5-4d8224f5151c",
+    "title": "Dirt Town",
+    "slug": "dirt-town"
+  },
+  "5427110": {
+    "found": true,
+    "itad_id": "01a1409d-8b18-70b9-8c70-b270ec6e7ab8",
+    "title": "Lost Bitcoin",
+    "slug": "lost-bitcoin"
+  },
+  "4504970": {
+    "found": true,
+    "itad_id": "019db9f1-b92e-722d-8b21-2fbd4318038e",
+    "title": "AetherCycle",
+    "slug": "aethercycle"
+  },
+  "2638890": {
+    "found": true,
+    "itad_id": "0193bec3-e786-7071-bcdb-71d8b4b0b4f8",
+    "title": "Onimusha: Way of the Sword",
+    "slug": "onimusha-way-of-the-sword"
+  },
+  "3788110": {
+    "found": true,
+    "itad_id": "01975ce3-564d-734e-bc9c-d2e923dff7a8",
+    "title": "DungeonBox",
+    "slug": "dungeonbox"
+  },
+  "2421750": {
+    "found": true,
+    "itad_id": "018d937f-75d9-70fa-a3d0-786c58870ae9",
+    "title": "Gunman Contracts - Stand Alone",
+    "slug": "gunman-contracts-stand-alone"
   }
 }
