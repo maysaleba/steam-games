@@ -20890,5 +20890,53 @@
     "itad_id": "01a1aee8-5dbd-736d-863f-435610ba4afc",
     "title": "DeCube",
     "slug": "decube"
+  },
+  "636480": {
+    "found": true,
+    "itad_id": "018d937f-2782-7340-afaa-3f93776f598e",
+    "title": "Ravenfield",
+    "slug": "ravenfield"
+  },
+  "4873130": {
+    "found": true,
+    "itad_id": "019f03f6-8f53-73f3-9171-ed07b658870b",
+    "title": "MMOS: MMO Simulator",
+    "slug": "mmos-mmo-simulator"
+  },
+  "5076320": {
+    "found": true,
+    "itad_id": "01a02039-4b8b-7169-b0d2-6729afe3da15",
+    "title": "Carpet Daddy",
+    "slug": "carpet-daddy"
+  },
+  "1198970": {
+    "found": true,
+    "itad_id": "018d937f-3c60-701d-b91c-32bd855712b0",
+    "title": "I Am Jesus Christ",
+    "slug": "i-am-jesus-christ"
+  },
+  "5467120": {
+    "found": true,
+    "itad_id": "01a17401-b971-734a-9a03-b702870d44d6",
+    "title": "GEARSMITH",
+    "slug": "gearsmith"
+  },
+  "2908500": {
+    "found": true,
+    "itad_id": "0194de85-8b7e-71af-b80a-e87ed50fef5a",
+    "title": "Buggos 2",
+    "slug": "buggos-2"
+  },
+  "2453660": {
+    "found": true,
+    "itad_id": "0194c232-92d4-70b0-a46b-dae3a2f54160",
+    "title": "Hoop Land",
+    "slug": "hoop-land"
+  },
+  "859570": {
+    "found": true,
+    "itad_id": "018d937f-0a97-72c1-9f75-c59ec7d23cba",
+    "title": "Secret Neighbor",
+    "slug": "secret-neighbor"
   }
 }
