@@ -8,6 +8,8 @@ from urllib.parse import quote
 from datetime import datetime, timedelta
 
 BASE_URL = "https://store.steampowered.com/search/results/"
+STORE_BROWSE_URL = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
+STORE_BROWSE_BATCH_SIZE = 100
 APPDETAILS_URL = "https://store.steampowered.com/api/appdetails"
 ITAD_LOOKUP_URL = "https://api.isthereanydeal.com/games/lookup/v1"
 ITAD_PRICES_URL = "https://api.isthereanydeal.com/games/prices/v3"
@@ -456,6 +458,147 @@ def fetch_live_sale_pool(total=500):
             unique_games.append(game)
 
     return unique_games[:total]
+
+
+def steam_offer_is_standalone(offer):
+    """
+    Mirrors steam-catalog's storeQuery.standalone: a bundle purchase option can
+    be cheaper than the game itself, so only standalone packages are valid prices.
+    """
+    return not offer.get("bundleid") and int(offer.get("included_game_count") or 0) <= 1
+
+
+def choose_standalone_offer(item):
+    """
+    Picks the standalone game offer from a StoreBrowse item.
+
+    Steam's best_purchase_option can be a bundle (for example
+    "PAYDAY 2 x Dying Light 2"), which is what the search results HTML price
+    reflects. Prefer a standalone best option; otherwise fall back to the first
+    standalone entry in purchase_options, which Steam lists base package first.
+    """
+    if not isinstance(item, dict):
+        return {}
+
+    best = item.get("best_purchase_option") or {}
+
+    if steam_offer_is_standalone(best):
+        return best
+
+    packages = [
+        offer for offer in item.get("purchase_options", [])
+        if offer.get("packageid") and steam_offer_is_standalone(offer)
+    ]
+
+    return packages[0] if packages else {}
+
+
+def fetch_store_purchase_options(appids, country_code=COUNTRY):
+    """
+    Batch fetches StoreBrowse items with all purchase options, keyed by appid.
+    Failed batches are logged and omitted so those games get skipped, not guessed.
+    """
+    headers = {"User-Agent": "Mozilla/5.0"}
+    items_by_appid = {}
+
+    unique_appids = list(dict.fromkeys(
+        str(appid).strip() for appid in appids if str(appid).strip()
+    ))
+
+    for start in range(0, len(unique_appids), STORE_BROWSE_BATCH_SIZE):
+        batch = unique_appids[start:start + STORE_BROWSE_BATCH_SIZE]
+
+        payload = {
+            "ids": [{"appid": int(appid)} for appid in batch],
+            "context": {"country_code": country_code, "language": LANGUAGE},
+            "data_request": {
+                "include_assets": False,
+                "include_basic_info": False,
+                "include_all_purchase_options": True,
+            },
+        }
+
+        try:
+            response = requests.get(
+                STORE_BROWSE_URL,
+                params={"input_json": json.dumps(payload, separators=(",", ":"))},
+                headers=headers,
+                timeout=60,
+            )
+            response.raise_for_status()
+
+            store_items = response.json().get("response", {}).get("store_items", [])
+
+        except Exception as e:
+            print(f"[Steam] StoreBrowse price check failed at offset {start}: {e}")
+            continue
+
+        for item in store_items:
+            appid = str(item.get("appid") or item.get("id") or "").strip()
+
+            if appid:
+                items_by_appid[appid] = item
+
+    return items_by_appid
+
+
+def apply_standalone_prices(games):
+    """
+    Replaces search-results prices that came from a bundle with the standalone
+    package price from StoreBrowse (same rule as steam-catalog).
+
+    Search HTML data-price-final can be a bundle price, so every candidate is
+    verified before selection. Games that StoreBrowse cannot verify or that only
+    have a discounted bundle are dropped instead of publishing a bundle price.
+    """
+    if not games:
+        return games
+
+    print(f"[Steam] verifying standalone prices for {len(games)} games")
+    items_by_appid = fetch_store_purchase_options([game["appid"] for game in games])
+
+    verified = []
+
+    for game in games:
+        appid = str(game["appid"])
+        title = game.get("title", "")
+        item = items_by_appid.get(appid)
+
+        if not item or item.get("success") != 1:
+            print(f"[SKIP UNVERIFIED PRICE] {title} | {appid}")
+            continue
+
+        offer = choose_standalone_offer(item)
+        cents = int(offer.get("final_price_in_cents") or 0)
+        discount = offer.get("discount_pct") or 0
+
+        if cents <= 0 or not 0 < discount <= 100:
+            print(
+                f"[SKIP NO STANDALONE DISCOUNT] {title} | {appid} | "
+                f"html_price={game.get('final_price_php')}"
+            )
+            continue
+
+        search_cents = int(round(float(game.get("final_price_php") or 0) * 100))
+
+        if cents != search_cents or discount != game.get("discount"):
+            print(
+                f"[Steam] standalone price override: {title} | {appid} | "
+                f"html={search_cents} (-{game.get('discount')}%) -> "
+                f"package={cents} (-{discount}%) | packageid={offer.get('packageid')}"
+            )
+
+        game["final_price_php"] = cents / 100
+        game["final_price"] = offer.get("formatted_final_price", game.get("final_price", ""))
+        game["original_price"] = offer.get("formatted_original_price", game.get("original_price", ""))
+        game["discount"] = discount
+        game["packageid"] = offer.get("packageid")
+
+        verified.append(game)
+
+    print(f"[Steam] verified {len(verified)}/{len(games)} games with standalone prices")
+
+    return verified
 
 
 def fetch_appdetails(appid):
@@ -942,6 +1085,7 @@ def build_daily_batch():
     hltb_lookup = load_hltb_dataset()
 
     live_games = fetch_live_sale_pool(FETCH_LIMIT)
+    live_games = apply_standalone_prices(live_games)
 
     daily_batch = [
         game for game in live_games
