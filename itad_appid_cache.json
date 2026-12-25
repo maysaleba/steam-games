@@ -21262,5 +21262,29 @@
     "itad_id": "019c5431-0ec5-732f-8ec3-06dd5622983e",
     "title": "Castlevania: Belmont's Curse",
     "slug": "castlevania-belmonts-curse"
+  },
+  "655500": {
+    "found": true,
+    "itad_id": "018d937f-03d7-70fc-9c0c-3c36a29af5cb",
+    "title": "MX Bikes",
+    "slug": "mx-bikes"
+  },
+  "2239670": {
+    "found": true,
+    "itad_id": "018d937f-6b4b-73b7-ab0d-5768fabcff69",
+    "title": "Glory to the Heroes",
+    "slug": "glory-to-the-heroes"
+  },
+  "2231450": {
+    "found": true,
+    "itad_id": "018d937f-6988-7238-a5d7-da9decd5a329",
+    "title": "Pizza Tower",
+    "slug": "pizza-tower"
+  },
+  "4172060": {
+    "found": true,
+    "itad_id": "01a1d2cb-9948-73bb-a14d-239cdf57a5cb",
+    "title": "DRAMAtical Murder re:code NITRO ARCHIVE",
+    "slug": "dramatical-murder-re-code-nitro-archive"
   }
 }
